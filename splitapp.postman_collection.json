@@ -1,0 +1,142 @@
+{
+	"info": {
+		"_postman_id": "8f8409be-a6b1-4bc0-b089-ce0fd731b79f",
+		"name": "Split Bill API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Bill Group",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"F1 Drivers Trip\",\n  \"participants\": [\"Leclerc\", \"Hamilton\", \"Verstappen\", \"Piastri\"]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:4110/api/groups",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4110",
+					"path": [
+						"api",
+						"groups"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Bill Group Detail",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4110/api/groups/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4110",
+					"path": [
+						"api",
+						"groups",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Expense",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"description\": \"Dinner at Fairmont\",\n  \"amount\": 4000000,\n  \"paidById\": 1,\n  \"sharedWithIds\": [1, 2, 3, 4]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:4110/api/groups/1/expenses",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4110",
+					"path": [
+						"api",
+						"groups",
+						"1",
+						"expenses"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Expenses List",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4110/api/groups/1/expenses",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4110",
+					"path": [
+						"api",
+						"groups",
+						"1",
+						"expenses"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Settlement Summary",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4110/api/groups/1/settlements?githubUsername=johndoe47",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4110",
+					"path": [
+						"api",
+						"groups",
+						"1",
+						"settlements"
+					],
+					"query": [
+						{
+							"key": "githubUsername",
+							"value": "Cobalttt2311"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
